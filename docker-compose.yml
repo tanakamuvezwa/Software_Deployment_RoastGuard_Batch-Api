@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    environment:
+      OWNER_TAG: ${OWNER_TAG:-student}
+    ports:
+      - "8000:8000"
+    networks: [roastguard-net]
+    logging:
+      driver: json-file
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports: ["9090:9090"]
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks: [roastguard-net]
+    depends_on: [api]
+  loki:
+    image: grafana/loki:3.2.1
+    command: -config.file=/etc/loki/local-config.yaml
+    ports: ["3100:3100"]
+    networks: [roastguard-net]
+  grafana:
+    image: grafana/grafana:11.3.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-changeme}
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks: [roastguard-net]
+    depends_on: [prometheus, loki]
+networks:
+  roastguard-net:
+    name: roastguard-net
+    driver: bridge
