@@ -2,6 +2,9 @@
 
 Small FastAPI service for peanut butter roast batch QC, built for the ESOF401 Software Deployment & Maintenance assignment. The batch log is in memory and resets when the API container restarts. Structured request logs are emitted as one-line JSON to stdout.
 
+**Author:** Kuorwell Malook Baballah  
+**Stack:** Python, FastAPI, Docker, Docker Compose, Prometheus, Grafana, Loki, OpenTelemetry, GitHub Actions, and pytest.
+
 ## Run the full stack
 
 From the repository root, copy and paste:
