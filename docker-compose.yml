@@ -3,6 +3,10 @@ services:
     build: .
     environment:
       OWNER_TAG: ${OWNER_TAG:-student}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-roastguard-api}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_PROTOCOL: ${OTEL_EXPORTER_OTLP_PROTOCOL:-http/protobuf}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
     ports:
       - "8000:8000"
     networks: [roastguard-net]
